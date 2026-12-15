@@ -15,9 +15,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Find independent grocers, butchers, bakers and farms near you. Keep your money local.";
+
 export const metadata: Metadata = {
+  // Full site address, so Facebook gets an absolute link to the share image.
+  // On Vercel this falls back to the production domain automatically.
+  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
   title: "4Locals",
-  description: "For locals, by locals",
+  description,
+  openGraph: {
+    title: "4Locals | Made by locals",
+    description,
+    siteName: "4Locals",
+    locale: "en_AU",
+    type: "website",
+  },
 };
 
 // Stop pinch and double-tap zoom on mobile.
