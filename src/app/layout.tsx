@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import DisableZoom from "@/components/DisableZoom";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { SHARE_IMAGES } from "@/lib/share";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,12 +50,19 @@ export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: "4Locals",
   description,
+  alternates: { canonical: "/" },
   openGraph: {
+    url: "/",
     title: "4Locals | Made by locals",
     description,
     siteName: "4Locals",
     locale: "en_AU",
     type: "website",
+    images: SHARE_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [SHARE_IMAGES[0]],
   },
 };
 

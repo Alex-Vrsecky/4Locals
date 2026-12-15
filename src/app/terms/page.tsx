@@ -1,9 +1,24 @@
+import { SHARE_IMAGES } from "@/lib/share";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms of use | 4Locals",
   description: "The terms for using 4Locals.",
+  alternates: { canonical: "/terms" },
+  openGraph: {
+    url: "/terms",
+    title: "Terms of use | 4Locals",
+    description: "The terms for using 4Locals.",
+    siteName: "4Locals",
+    locale: "en_AU",
+    type: "website",
+    images: SHARE_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [SHARE_IMAGES[0]],
+  },
 };
 
 const LAST_UPDATED = "15 December 2026";
