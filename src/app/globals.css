@@ -8,3 +8,8 @@
 :root {
   --header-height: 5rem;
 }
+
+/* Stops double-tap zoom, including on iOS Safari. */
+html {
+  touch-action: manipulation;
+}
