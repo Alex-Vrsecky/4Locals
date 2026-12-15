@@ -13,7 +13,7 @@ import {
   type PlacesResponse,
   SHOP_TYPES,
 } from "@/lib/places";
-import { createRateLimiter } from "@/lib/rate-limit";
+import { isAllowed } from "@/lib/rate-limit";
 
 /**
  * Cost-conscious local search. Every Google request is billed, so:
@@ -27,8 +27,6 @@ const SEARCH_RADIUS_METERS = 30_000;
 const SEARCH_RADIUS_KM = SEARCH_RADIUS_METERS / 1000;
 const RESULTS_PER_SEARCH = 20; // Google's maximum per request
 
-// Each visitor: at most 15 searches per 10 minutes.
-const isAllowed = createRateLimiter(15, 10 * 60_000);
 
 const FIELD_MASK = [
   "places.id",

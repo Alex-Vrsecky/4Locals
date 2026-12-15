@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { createRateLimiter } from "@/lib/rate-limit";
+import { isAllowed } from "@/lib/rate-limit";
 
 /**
  * Writes a one-line "what they sell" summary for a place Google has no
@@ -15,8 +15,6 @@ const PLACE_ID_PATTERN = /^[A-Za-z0-9_-]{10,300}$/;
 const MAX_SUMMARY_LENGTH = 200;
 const CACHE_LIMIT = 2000;
 
-// Each visitor: at most 20 summaries per 10 minutes.
-const isAllowed = createRateLimiter(20, 10 * 60_000);
 
 export type SummaryResponse = { summary: string | null };
 
