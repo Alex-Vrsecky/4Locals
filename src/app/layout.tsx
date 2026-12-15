@@ -18,10 +18,35 @@ const geistMono = Geist_Mono({
 const description =
   "Find independent grocers, butchers, bakers and farms near you. Keep your money local.";
 
+/**
+ * The site's full address, so Facebook gets an absolute link to the share
+ * image. Uses SITE_URL if set, otherwise the address the hosting provider
+ * gives the build. Without either, Facebook can't load the image.
+ */
+function siteUrl(): URL | undefined {
+  const env = process.env;
+  const candidates = [
+    env.SITE_URL,
+    env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`,
+    env.URL, // Netlify
+    env.RENDER_EXTERNAL_URL, // Render
+    env.RAILWAY_PUBLIC_DOMAIN && `https://${env.RAILWAY_PUBLIC_DOMAIN}`, // Railway
+    env.CF_PAGES_URL, // Cloudflare Pages
+    env.VERCEL_URL && `https://${env.VERCEL_URL}`, // Vercel previews
+  ];
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    try {
+      return new URL(candidate);
+    } catch {
+      // Ignore malformed values and try the next one.
+    }
+  }
+  return undefined;
+}
+
 export const metadata: Metadata = {
-  // Full site address, so Facebook gets an absolute link to the share image.
-  // On Vercel this falls back to the production domain automatically.
-  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+  metadataBase: siteUrl(),
   title: "4Locals",
   description,
   openGraph: {
