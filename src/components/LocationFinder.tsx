@@ -88,7 +88,7 @@ export default function LocationFinder() {
 
   return (
     <>
-      <section className="flex min-h-[calc(100svh-var(--header-height))] flex-col items-center justify-center gap-3 px-4">
+      <section className="relative flex min-h-[calc(100svh-var(--header-height))] flex-col items-center justify-center gap-3 px-4">
         <LocationButton
           onClick={findLocals}
           busy={status.kind === "locating"}
@@ -101,8 +101,29 @@ export default function LocationFinder() {
             {status.message}
           </p>
         )}
+        <a
+          href="#switch-to-local"
+          aria-label="Scroll down for more"
+          className="absolute bottom-4 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center text-emerald-600 hover:text-emerald-700"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-6 motion-safe:animate-bounce"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </a>
       </section>
-      <section className="flex flex-col gap-6 bg-emerald-600 px-2 py-10 text-white">
+      <section
+        id="switch-to-local"
+        className="flex scroll-mt-(--header-height) flex-col gap-6 bg-emerald-600 px-2 py-10 text-white"
+      >
         <h2 className="text-2xl font-black leading-tight tracking-tight">
           Woolworths lost $180M. Switch to local.
         </h2>
