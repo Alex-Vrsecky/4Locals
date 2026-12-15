@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const DONATE_URL = "https://donate.stripe.com/28E28t0hu0wx6ph2MV4Ni08";
 
 export default function Footer() {
@@ -31,6 +33,12 @@ export default function Footer() {
         </a>{" "}
         production
       </p>
+      <Link
+        href="/terms"
+        className="-mt-2 text-[10px] text-zinc-400 underline underline-offset-4 hover:text-zinc-700"
+      >
+        Terms of use
+      </Link>
     </footer>
   );
 }
