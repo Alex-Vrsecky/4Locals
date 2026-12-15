@@ -54,7 +54,7 @@ export default function PlaceCard({ place }: { place: Place }) {
         <h3 className="text-base font-bold leading-tight text-zinc-900">
           {place.name}
         </h3>
-        <p className="truncate text-xs text-zinc-500">
+        <p className="relative truncate text-xs text-zinc-500">
           {place.address}
           {place.rating !== null && (
             <>

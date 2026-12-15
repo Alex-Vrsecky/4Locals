@@ -19,3 +19,10 @@ html {
     scroll-behavior: smooth;
   }
 }
+
+/* Nothing should ever make the page wider than the screen: on phones that
+   makes the browser shrink the whole page to fit. `clip` (not `hidden`)
+   keeps the sticky header working. */
+body {
+  overflow-x: clip;
+}
